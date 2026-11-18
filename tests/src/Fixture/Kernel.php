@@ -58,7 +58,7 @@ final class Kernel extends BaseKernel
     public function registerContainerConfiguration(LoaderInterface $loader): void
     {
         $loader->load(function (ContainerBuilder $container): void {
-            $services = new YamlFileLoader($container, new FileLocator(__DIR__ . '/config'));
+            $services = new YamlFileLoader($container, new FileLocator(dirname(__DIR__, 2) . '/fixtures/config'));
             $services->load('test-services.yaml');
             $framework = [
                 'secret' => 'query-bundle-test-secret',
@@ -70,9 +70,9 @@ final class Kernel extends BaseKernel
                 $framework['property_info'] = ['enabled' => true];
                 $framework['property_access'] = ['enabled' => true];
                 $framework['validation'] = ['enabled' => true];
-                $framework['router'] = ['resource' => __DIR__ . '/routes.yaml'];
+                $framework['router'] = ['resource' => dirname(__DIR__, 2) . '/fixtures/routes.yaml'];
                 $container->loadFromExtension('api_platform', [
-                    'mapping' => ['paths' => [__DIR__ . '/api']],
+                    'mapping' => ['paths' => [dirname(__DIR__, 2) . '/fixtures/api']],
                     'formats' => ['json' => ['application/json']],
                     'defaults' => ['pagination_enabled' => false],
                     'enable_swagger_ui' => false,
