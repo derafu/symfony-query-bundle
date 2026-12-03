@@ -23,7 +23,7 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 /**
  * Integrates Query's operators, parsers and bridges with Symfony services.
  */
-final class QueryBundle extends AbstractBundle
+final class DerafuQueryBundle extends AbstractBundle
 {
     protected string $extensionAlias = 'derafu_query';
 

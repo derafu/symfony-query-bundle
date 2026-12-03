@@ -1,4 +1,4 @@
-# QueryBundle imports Query's ORM composition through Composer's install path.
+# DerafuQueryBundle imports Query's ORM composition through Composer's install path.
 # This bundle-specific integration is loaded only when API Platform is available.
 services:
     Derafu\Query\Bridge\ApiPlatform\SmartFilter:

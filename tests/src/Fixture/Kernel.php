@@ -13,8 +13,8 @@ declare(strict_types=1);
 namespace Derafu\TestsQueryBundle\Fixture;
 
 use ApiPlatform\Symfony\Bundle\ApiPlatformBundle;
-use Derafu\QueryBundle\QueryBundle;
-use Derafu\TranslationBundle\TranslationBundle;
+use Derafu\QueryBundle\DerafuQueryBundle;
+use Derafu\TranslationBundle\DerafuTranslationBundle;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Component\Config\FileLocator;
@@ -45,8 +45,8 @@ final class Kernel extends BaseKernel
     {
         yield new FrameworkBundle();
         yield new DoctrineBundle();
-        yield new TranslationBundle();
-        yield new QueryBundle();
+        yield new DerafuTranslationBundle();
+        yield new DerafuQueryBundle();
         if (class_exists(ApiPlatformBundle::class)) {
             yield new ApiPlatformBundle();
         }

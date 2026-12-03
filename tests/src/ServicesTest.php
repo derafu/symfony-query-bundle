@@ -21,7 +21,7 @@ use Derafu\Query\Filter\Contract\ExpressionParserInterface;
 use Derafu\Query\Filter\Contract\FilterParserInterface;
 use Derafu\Query\Operator\Contract\OperatorManagerInterface;
 use Derafu\Query\Operator\OperatorManagerFactory;
-use Derafu\QueryBundle\QueryBundle;
+use Derafu\QueryBundle\DerafuQueryBundle;
 use Derafu\TestsQueryBundle\Fixture\Entity\Product;
 use Derafu\TestsQueryBundle\Fixture\Kernel;
 use Derafu\Translation\Exception\Logic\TranslatableInvalidArgumentException;
@@ -32,16 +32,16 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
-use Symfony\Bundle\FrameworkBundle\Translation\Translator;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Translation\DependencyInjection\Translator;
 
 /**
  * Tests real configuration, service construction and execution in a kernel.
  */
-#[CoversClass(QueryBundle::class)]
+#[CoversClass(DerafuQueryBundle::class)]
 final class ServicesTest extends TestCase
 {
     private string $project;
@@ -136,7 +136,7 @@ final class ServicesTest extends TestCase
 
     public function testTheBundleRetainsItsPathAndPublicConfigurationAlias(): void
     {
-        $bundle = new QueryBundle();
+        $bundle = new DerafuQueryBundle();
         self::assertSame(dirname(__DIR__, 2), $bundle->getPath());
         $extension = $bundle->getContainerExtension();
         self::assertNotNull($extension);
