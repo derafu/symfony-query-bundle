@@ -43,7 +43,7 @@
         "doctrine/doctrine-bundle": "^3.4",
         "derafu/symfony-translation-bundle": "dev-main",
         "ext-pdo_sqlite": "*",
-        "api-platform/core": "^4.4"
+        "api-platform/core": "^5.0"
     },
     "scripts": {
         "docs": "php tools/phpdocumentor run --config=phpdoc.xml",

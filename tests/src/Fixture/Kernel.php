@@ -85,7 +85,7 @@ final class Kernel extends BaseKernel
             $container->loadFromExtension('framework', $framework);
             $container->loadFromExtension('doctrine', [
                 'dbal' => ['driver' => 'pdo_sqlite', 'memory' => true, 'logging' => false, 'profiling' => false],
-                'orm' => ['mappings' => ['QueryFixture' => [
+                'orm' => ['use_schema_editor_api' => true, 'mappings' => ['QueryFixture' => [
                     'type' => 'attribute',
                     'dir' => __DIR__ . '/Entity',
                     'prefix' => 'Derafu\\TestsQueryBundle\\Fixture\\Entity',

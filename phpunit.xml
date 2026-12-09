@@ -23,7 +23,12 @@
     failOnPhpunitDeprecation="true"
     failOnNotice="true"
 >
-    <source>
+    <php>
+        <!-- The deprecations of Doctrine are reported (failOnDeprecation stops on them). -->
+        <env name="DOCTRINE_DEPRECATIONS" value="trigger"/>
+    </php>
+    <!-- Doctrine silences its deprecations with @: they are counted anyway. -->
+    <source ignoreSuppressionOfDeprecations="true">
         <include>
             <directory suffix=".php">src</directory>
         </include>
